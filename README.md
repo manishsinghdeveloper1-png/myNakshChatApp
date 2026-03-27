@@ -1,6 +1,7 @@
 # Welcome to your Expo app 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+git clone < url >.
+cd my-naksh-chat-app
 
 ## Get started
 
@@ -48,3 +49,42 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+### 3. install required expo package
+
+npm install expo-haptics
+npm install expo-blur
+npm install react-native-gesture-handler
+npm install react-native-reanimated
+
+### 4. swipe-to-reply animation
+
+_`useSharedValue`- store horizontal transition
+_`useAnimatedStyle`- bind transition to ui \*`withspring`- smoth snap back animation
+
+### 5. current state structure
+
+const [message , setMessage] = useState([]);
+const [input , setInput] = useState('');
+
+### 6. Gesture driven UI Updates (worklets)
+
+- Gesture updates run fully on ui thread
+- No Frame drops during interaction
+
+### 7. swipe-to-reply (Pan Gesture)
+
+```ts
+const pan = gesture.pan
+  .activeOffsetX([20, 999]) // prevents tap conflicts
+
+  .onUpdate((e) => {
+    translateX.value = math.min(e.translationX, 120);
+  })
+  .onEnd(() => {
+    if (translateX.value > 80) {
+      runOnJS(triggerReply)();
+    }
+    translateX.value = withspring(0);
+  });
+```
